@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Brands</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: #38bdf8;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* SECTIONS */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* CAR CARDS */
+.cars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    width: 280px;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.5s;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.card img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>CarWorld</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#brands">Brands</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Explore Car Brands</h1>
+    <p>Logos, history and more</p>
+    <a href="#brands"><button class="btn">Explore</button></a>
+</section>
+
+<section id="brands" class="section">
+    <h2>Car Brands</h2>
+
+    <div class="cars">
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg">
+            <h3>BMW</h3>
+            <p>Founded in 1916 in Germany. Known for luxury and performance vehicles.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota_carlogo.svg">
+            <h3>Toyota</h3>
+            <p>Founded in 1937 in Japan. Famous for reliability and hybrid cars.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg">
+            <h3>Tesla</h3>
+            <p>Founded in 2003. Leader in electric vehicles and innovation.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2>About This Website</h2>
+    <p>This website shows car brand logos, history, and details with modern scroll animations.</p>
+</section>
+
+<footer>
+    <p>© 2026 CarWorld</p>
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+
+        if (top < trigger) {
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
